@@ -89,7 +89,12 @@ class NodeHasTerm extends ConditionPluginBase implements ContainerFactoryPluginI
     if (isset($this->configuration['uri']) && !empty($this->configuration['uri'])) {
       $uris = explode(',', $this->configuration['uri']);
       foreach ($uris as $uri) {
-        $default[] = Utils::getTermForUri($uri);
+        // Skip URIs without a term the user can see: the autocomplete
+        // element only accepts entities.
+        $term = Utils::getTermForUri($uri);
+        if ($term) {
+          $default[] = $term;
+        }
       }
     }
 
