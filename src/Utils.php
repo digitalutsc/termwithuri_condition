@@ -45,7 +45,12 @@ class Utils {
       }
     }
     // Add field_external_uri.
-    $fields[] = self::EXTERNAL_URI_FIELD;
+    if (isset($field_map['taxonomy_term'][self::EXTERNAL_URI_FIELD])) {
+      $fields[] = self::EXTERNAL_URI_FIELD;
+    }
+    if (empty($fields)) {
+      return NULL;
+    }
 
     $query = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->getQuery();
 
