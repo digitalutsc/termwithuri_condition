@@ -137,7 +137,7 @@ class Utils {
     $medias = $node->get(self::NODE_MEDIA_FIELD)->referencedEntities();
     foreach ($medias as $media) {
       if (!$media->hasField(self::MEDIA_USAGE_FIELD)) {
-        return NULL;
+        continue;
       }
       $media_uses = $media->get(self::MEDIA_USAGE_FIELD)->referencedEntities();
       foreach ($media_uses as $media_use) {
