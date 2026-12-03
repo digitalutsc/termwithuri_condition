@@ -1,0 +1,7 @@
+termwithuri_condition_test.condition_form:
+  path: '/termwithuri-condition-test/{plugin_id}'
+  defaults:
+    _form: '\Drupal\termwithuri_condition_test\Form\ConditionConfigForm'
+    _title: 'Condition configuration'
+  requirements:
+    _permission: 'administer site configuration'

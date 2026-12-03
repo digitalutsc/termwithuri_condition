@@ -39,6 +39,31 @@ class ExternalUriSelection extends TermSelection {
   /**
    * {@inheritdoc}
    */
+  protected function buildEntityQuery($match = NULL, $match_operator = 'CONTAINS') {
+    $query = parent::buildEntityQuery($match, $match_operator);
+
+    // Only terms with a URI, so that terms without one don't use up the
+    // autocomplete's limit.
+    $storage_definitions = $this->entityFieldManager->getFieldStorageDefinitions('taxonomy_term');
+    $has_uri = $query->orConditionGroup();
+    foreach (Utils::getUriFieldNamesForTerms() as $field_name) {
+      if (isset($storage_definitions[$field_name])) {
+        $has_uri->exists($field_name . '.uri');
+      }
+    }
+    if ($has_uri->count() === 0) {
+      // No URI field: nothing is referenceable.
+      $query->condition('tid', NULL, '=');
+    }
+    else {
+      $query->condition($has_uri);
+    }
+    return $query;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function getReferenceableEntities($match = NULL, $match_operator = 'CONTAINS', $limit = 0) {
     $options = parent::getReferenceableEntities($match, $match_operator, $limit);
 

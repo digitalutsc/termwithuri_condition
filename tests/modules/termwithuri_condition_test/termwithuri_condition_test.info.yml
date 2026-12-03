@@ -1,0 +1,8 @@
+name: 'Has Term with URI Condition test'
+type: module
+description: 'Test helpers for termwithuri_condition.'
+package: Testing
+hidden: true
+dependencies:
+  - termwithuri_condition:termwithuri_condition
+  - drupal:link

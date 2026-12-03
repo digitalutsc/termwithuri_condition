@@ -45,7 +45,12 @@ class Utils {
       }
     }
     // Add field_external_uri.
-    $fields[] = self::EXTERNAL_URI_FIELD;
+    if (isset($field_map['taxonomy_term'][self::EXTERNAL_URI_FIELD])) {
+      $fields[] = self::EXTERNAL_URI_FIELD;
+    }
+    if (empty($fields)) {
+      return NULL;
+    }
 
     $query = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->getQuery();
 
@@ -137,7 +142,7 @@ class Utils {
     $medias = $node->get(self::NODE_MEDIA_FIELD)->referencedEntities();
     foreach ($medias as $media) {
       if (!$media->hasField(self::MEDIA_USAGE_FIELD)) {
-        return NULL;
+        continue;
       }
       $media_uses = $media->get(self::MEDIA_USAGE_FIELD)->referencedEntities();
       foreach ($media_uses as $media_use) {

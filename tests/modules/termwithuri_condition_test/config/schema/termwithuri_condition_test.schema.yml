@@ -1,0 +1,7 @@
+field.field_settings.authority_link:
+  type: field.field_settings.link
+  label: 'Authority link settings'
+
+field.value.authority_link:
+  type: field.value.link
+  label: 'Default value'
